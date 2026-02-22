@@ -1,0 +1,43 @@
+{{> header}}
+
+<section class="section">
+  <h2>About Me</h2>
+  <p>{{summary}}</p>
+
+  {{#if isAvailableForInternship}}
+    <span class="badge">🟢 Open to Internships &amp; Jobs</span>
+  {{/if}}
+</section>
+
+<section class="section">
+  <h2>Education</h2>
+
+  {{#each education}}
+    <div class="card">
+      <h3>{{degree}}</h3>
+      <p class="meta">{{school}} · {{year}}</p>
+
+      {{#if highlight}}
+        <p>GPA: <strong>{{gpa}} / 4.0</strong></p>
+      {{/if}}
+    </div>
+  {{/each}}
+</section>
+
+<section class="section">
+  <h2>Languages</h2>
+  <ul class="lang-list">
+
+    {{#each languages}}
+      <li>
+        {{name}}
+        {{#unless fluent}}
+          <em class="note">(currently learning)</em>
+        {{/unless}}
+      </li>
+    {{/each}}
+
+  </ul>
+</section>
+
+{{> contact}}
